@@ -53,17 +53,6 @@ The tool looks for `pac2vni.ini` next to the script first, then in the current f
 - `pin2dmd.pal` — the palette
 - `pin2dmd.vni` — the animation (VPIN header).
 
-## Installation in VPX 10.9
-
-Place the files in the table's folder:
-
-```
-<table folder>\vni\pin2dmd.pal
-<table folder>\vni\pin2dmd.vni
-```
-
-or in the folder configured in the VNI plugin's "VNI Folder" setting (F12 → Plugins → VNI), with the same structure.
-
 ## Notes
 
 - If decryption fails with a clear error, the key is wrong or was mistyped. The tool fails loudly instead of producing garbage.

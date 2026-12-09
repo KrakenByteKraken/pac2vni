@@ -31,10 +31,10 @@ folder (or an explicit path with --config). Format:
 Keep the config file private: it stores the key in plain text, so never
 commit or share it.
 
-Output names default to pin2dmd.pal / pin2dmd.vni (the Pin2DMD spec names
-that VPX's VNI plugin expects); override with --name if ever needed.
+Output names default to pin2dmd.pal / pin2dmd.vni (the Pin2DMD spec
+names); override with --name if ever needed.
 
-Decryption keys are distributed by the community; see the README for sources.
+The decryption key is supplied by the user via the config file.
 No third-party dependencies: pure Python 3.8+.
 """
 
@@ -411,15 +411,11 @@ def main():
         written.append(path)
         print("%s written: %s (%d bytes)" % (ext.upper(), path, len(anim)))
         if ext == "fsq":
-            print("note: this is an FSQ animation (PAL v1 style). VPX's VNI plugin "
-                  "expects PAL+VNI; if it does not load, tell me and we'll look closer.")
+            print("note: this is an FSQ animation (PAL v1 style).")
     else:
         print("note: PAC has no animation chunk (palette only)")
 
-    print("\nDone. Put the files where VPX 10.9's VNI plugin looks for them:")
-    print("  <table folder>\\vni\\%s.pal + %s.vni   (new per-table layout)" % (base, base))
-    print("  or the folder set in the plugin's 'VNI Folder' setting.")
-    print("Names follow the Pin2DMD spec (pin2dmd.pal/pin2dmd.vni).")
+    print("\nDone. Output names follow the Pin2DMD spec (%s.pal/%s.vni)." % (base, base))
     return 0
 
 
