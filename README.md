@@ -13,12 +13,9 @@ VPX 10.9's built-in plugin system (Serum, VNI) does not support encrypted `.pac`
 
 ## Getting the key
 
-Each PAC file uses its own decryption key. Keys are distributed by the community, for example:
+All PAC files use the same decryption key, which is part of the PAC technology itself.
 
-- https://vpuniverse.com/forums/topic/9051-new-release-v220-final/
-- https://www.vpforums.org/index.php?showtopic=56287
-
-**This tool never bundles or stores any key.** You supply it yourself, per game.
+**This tool never bundles or stores any key.** You supply it yourself.
 
 ## Usage examples
 
@@ -86,7 +83,7 @@ or in the folder configured in the VNI plugin's "VNI Folder" setting (F12 → Pl
 
 ## Notes
 
-- The key is per-game. If decryption fails with a clear error, the key doesn't match that PAC (or was mistyped). The tool fails loudly instead of producing garbage.
+- If decryption fails with a clear error, the key is wrong or was mistyped. The tool fails loudly instead of producing garbage.
 - The script only reads your PAC and writes the `.pal`/`.vni` files — nothing else on your system is touched.
 - PAC v1 and v2 are both supported (v2 applies the 32-bit word bit-reversal pre-step).
 
