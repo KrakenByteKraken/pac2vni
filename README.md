@@ -15,7 +15,7 @@ VPX 10.9's built-in plugin system (Serum, VNI) does not support encrypted `.pac`
 
 All PAC files use the same decryption key, which is part of the PAC technology itself.
 
-**This tool never bundles or stores any key.** You supply it yourself, in a local config file (see below), or you can pass it on the command line.
+**This tool never bundles or stores any key.** You supply it yourself, in a local config file (see below).
 
 ## Usage examples
 
@@ -40,28 +40,6 @@ python pac2vni.py "C:\pin2dmd\mygame.pac"
 The tool looks for `pac2vni.ini` next to the script first, then in the current folder. You can also point anywhere with `--config "C:\ruta\mi.ini"`.
 
 > Keep your edited config file private: it stores the key in plain text. Never share it.
-
-**Alternative — key on the command line (no config file needed):**
-
-```
-python pac2vni.py "C:\pin2dmd\mygame.pac" --key ***
-```
-
-Replace `C:\pin2dmd\mygame.pac` with the full path to your PAC file (keep the quotes if the path has spaces).
-
-**Write the result to a specific folder and use a custom base name:**
-
-```
-python pac2vni.py "C:\pin2dmd\mygame.pac" --key *** -o "C:\VPinball\Tables\MyGame\vni" --name myrom
-```
-
-This produces `myrom.pal` and `myrom.vni` in the target folder. Without `--name`, the output files are `pin2dmd.pal` and `pin2dmd.vni` (the Pin2DMD spec names).
-
-**Check that everything works (no key needed):**
-
-```
-python pac2vni.py --selftest
-```
 
 ### Options
 
