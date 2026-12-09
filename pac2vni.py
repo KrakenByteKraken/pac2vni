@@ -16,9 +16,20 @@ The extracted bytes are exactly what dmdext feeds to its PAL/VNI parsers,
 i.e. identical to standalone .pal / .vni / .fsq files.
 
 Usage:
+    python3 pac2vni.py mygame.pac                  # key from pac2vni.cfg
     python3 pac2vni.py mygame.pac --key ***        # or env VNI_KEY
-    python3 pac2vni.py mygame.pac --key *** -o salida
+    python3 pac2vni.py mygame.pac -o salida
     python3 pac2vni.py --selftest
+
+Key resolution order: --key flag, then VNI_KEY environment variable, then a
+config file (same idea as dmdext's DmdDevice.ini). The config file is looked
+for at pac2vni.cfg next to this script, then pac2vni.cfg in the current
+folder (or an explicit path with --config). Format:
+
+    vni.key = *** hex chars>
+
+Keep the config file private: it stores the key in plain text, so never
+commit or share it.
 
 Output names default to pin2dmd.pal / pin2dmd.vni (the Pin2DMD spec names
 that VPX's VNI plugin expects); override with --name if ever needed.
@@ -28,6 +39,7 @@ No third-party dependencies: pure Python 3.8+.
 """
 
 import argparse
+import configparser
 import os
 import re
 import sys
@@ -281,11 +293,48 @@ def default_base_name(filename):
     return "pin2dmd"
 
 
+# --------------------------------------------------------------------------
+# Config file (DmdDevice.ini-style: a plain 'vni.key = <hex>' line)
+# --------------------------------------------------------------------------
+
+def find_config(explicit=None):
+    """Return the path of the config file to use, or None."""
+    if explicit:
+        return explicit if os.path.isfile(explicit) else None
+    candidates = (
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "pac2vni.cfg"),
+        os.path.join(os.getcwd(), "pac2vni.cfg"),
+    )
+    for path in candidates:
+        if os.path.isfile(path):
+            return path
+    return None
+
+
+def read_key_from_config(path):
+    """Read vni.key (or key) from a DmdDevice.ini-style config. Returns str|None."""
+    cp = configparser.ConfigParser(interpolation=None)
+    with open(path, "r", encoding="utf-8") as f:
+        text = f.read()
+    if not text.lstrip().startswith("["):
+        text = "[vni]\n" + text  # allow a flat file without a section header
+    cp.read_string(text)
+    for section in cp.sections():
+        for opt in ("vni.key", "key"):
+            if cp.has_option(section, opt):
+                value = cp.get(section, opt).strip()
+                if value:
+                    return value
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="Decrypt a Pin2DMD PAC colorization into .pal + .vni/.fsq files.")
     ap.add_argument("pac", nargs="?", help="path to the .pac file")
-    ap.add_argument("--key", help="vni.key in hex (32 chars); or set env VNI_KEY")
+    ap.add_argument("--key", help="vni.key in hex (32 chars); overrides VNI_KEY and the config file")
+    ap.add_argument("--config", help="path to a config file holding 'vni.key = <hex>' "
+                                     "(default: pac2vni.cfg next to this script)")
     ap.add_argument("-o", "--outdir", help="output directory (default: next to the PAC)")
     ap.add_argument("--name", help="base name for the outputs (default: pin2dmd, per Pin2DMD spec)")
     ap.add_argument("--selftest", action="store_true", help="run built-in tests and exit")
@@ -297,9 +346,22 @@ def main():
     if not args.pac:
         ap.error("missing PAC file (or use --selftest)")
 
-    key_hex = (args.key or os.environ.get("VNI_KEY") or "").strip()
+    cfg_key = None
+    cfg_path = find_config(args.config)
+    if args.config and not cfg_path:
+        ap.error("config file not found: %s" % args.config)
+    if cfg_path:
+        try:
+            cfg_key = read_key_from_config(cfg_path)
+        except (OSError, configparser.Error) as e:
+            sys.exit("error: could not read config %s: %s" % (cfg_path, e))
+        if cfg_key:
+            print("key loaded from config: %s" % cfg_path)
+
+    key_hex = (args.key or os.environ.get("VNI_KEY") or cfg_key or "").strip()
     if not key_hex:
-        ap.error("no key: pass --key <hex> or set VNI_KEY")
+        ap.error("no key: pass --key <hex>, set env VNI_KEY, or put "
+                 "'vni.key = <hex>' in pac2vni.cfg (next to the script)")
     if len(key_hex) % 2 != 0:
         sys.exit("error: the key cannot have an odd number of hex digits")
     try:
@@ -423,6 +485,26 @@ def selftest():
         check("wrong key raises", False)
     except (ValueError, zlib.error):
         check("wrong key raises", True)
+
+    # 6. config file parsing (DmdDevice.ini style)
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, "cfg.ini")
+        with open(p, "w") as f:
+            f.write("# comment line\nvni.key = abcdef0123456789abcdef0123456789\n")
+        check("config: vni.key parsed", read_key_from_config(p) == "abcdef0123456789abcdef0123456789")
+        p2 = os.path.join(td, "flat.cfg")
+        with open(p2, "w") as f:
+            f.write("vni.key = 00112233445566778899aabbccddeeff\n")
+        check("config: flat file without section", read_key_from_config(p2) == "00112233445566778899aabbccddeeff")
+        p3 = os.path.join(td, "other.cfg")
+        with open(p3, "w") as f:
+            f.write("[VNI]\nkey = ffffffffffffffffffffffffffffffff\n")
+        check("config: [VNI] key= form", read_key_from_config(p3) == "ffffffffffffffffffffffffffffffff")
+        p4 = os.path.join(td, "empty.cfg")
+        with open(p4, "w") as f:
+            f.write("[vni]\nnothing = 1\n")
+        check("config: missing key returns None", read_key_from_config(p4) is None)
 
     print("\n" + ("ALL TESTS PASSED" if ok else "TESTS FAILED"))
     return 0 if ok else 1

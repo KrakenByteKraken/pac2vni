@@ -15,11 +15,29 @@ VPX 10.9's built-in plugin system (Serum, VNI) does not support encrypted `.pac`
 
 All PAC files use the same decryption key, which is part of the PAC technology itself.
 
-**This tool never bundles or stores any key.** You supply it yourself.
+**This tool never bundles or stores any key.** You supply it yourself, and you can keep it in a local config file (see below) or pass it each time.
 
 ## Usage examples
 
 Copy `pac2vni.py` to a folder you like (for example `C:\pin2dmd`), then open a terminal in that folder.
+
+**Recommended — config file (simplest command line, same idea as dmdext's DmdDevice.ini):**
+
+Create a file named `pac2vni.cfg` in the same folder as the script, containing one line:
+
+```
+vni.key = ***
+```
+
+After that, converting is just:
+
+```
+python pac2vni.py "C:\pin2dmd\mygame.pac"
+```
+
+The tool looks for `pac2vni.cfg` next to the script first, then in the current folder. You can also point anywhere with `--config "C:\ruta\mi.cfg"`.
+
+> Keep the config file private: it stores the key in plain text. Never commit it or share it.
 
 **Basic usage (key on the command line):**
 
@@ -27,9 +45,9 @@ Copy `pac2vni.py` to a folder you like (for example `C:\pin2dmd`), then open a t
 python pac2vni.py "C:\pin2dmd\mygame.pac" --key ***
 ```
 
-Replace `C:\pin2dmd\mygame.pac` with the full path to your PAC file (keep the quotes if the path has spaces), and `0123abcd...` with the 32 hex-character key for that game.
+Replace `C:\pin2dmd\mygame.pac` with the full path to your PAC file (keep the quotes if the path has spaces), and `0123abcd...` with the 32 hex-character PAC key.
 
-**Recommended — key via environment variable (keeps it out of the command history):**
+**Key via environment variable (also keeps it out of the command history):**
 
 PowerShell:
 
@@ -63,7 +81,10 @@ python pac2vni.py --selftest
 
 - `-o <dir>` — output folder (defaults to the PAC's folder)
 - `--name <base>` — change the output base name (default: `pin2dmd`, per the Pin2DMD spec)
-- `--selftest` — run the built-in test suite (12 tests, includes FIPS/SP800-38A AES vectors and PAC round-trips)
+- `--config <file>` — explicit path to the config file (default: `pac2vni.cfg` next to the script)
+- `--selftest` — run the built-in test suite (16 tests, includes FIPS/SP800-38A AES vectors, PAC round-trips and config parsing)
+
+Key resolution order: `--key` flag → `VNI_KEY` environment variable → config file.
 
 ### Output
 
@@ -84,6 +105,7 @@ or in the folder configured in the VNI plugin's "VNI Folder" setting (F12 → Pl
 ## Notes
 
 - If decryption fails with a clear error, the key is wrong or was mistyped. The tool fails loudly instead of producing garbage.
+- The config file accepts the same `vni.key = *** line you already have in DmdDevice.ini — copy-paste it as is. A flat file without a section header works, and so do `[vni]`/`[VNI]` sections with `key = ***
 - The script only reads your PAC and writes the `.pal`/`.vni` files — nothing else on your system is touched.
 - PAC v1 and v2 are both supported (v2 applies the 32-bit word bit-reversal pre-step).
 
