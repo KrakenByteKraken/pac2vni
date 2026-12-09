@@ -67,3 +67,7 @@ Full credit and thanks to [freezy](https://github.com/freezy), the author of [DM
 This tool is licensed under **GPL-3.0**, the same license as dmd-extensions.
 
 This tool does not distribute any keys, PAC files, or game assets. You must own/have legitimate access to the colorizations you convert.
+
+## About
+
+**pac2vni** v1.0 — © 2026 KrakenByte. Released under the GPL-3.0 license.
