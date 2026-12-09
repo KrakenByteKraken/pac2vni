@@ -62,7 +62,7 @@ The tool looks for `pac2vni.ini` next to the script first, then in the current f
 
 ## Credits & license
 
-Full credit and thanks to [freezy](https://github.com/freezy) , the author of [DMD Extensions](https://github.com/freezy/dmd-extensions): the decryption algorithm implemented here is a faithful reimplementation of the public PAC loader from that project (`LibDmd/Converter/Vni/VniLoader.cs`). Without DMD Extensions — its readable, open-source implementation of the PAC format — this tool would not exist. All the merit for the format understanding and the original decryption logic belongs to @freezy.
+Full credit and thanks to [freezy](https://github.com/freezy), the author of [DMD Extensions](https://github.com/freezy/dmd-extensions): the decryption algorithm implemented here is a faithful reimplementation of the public PAC loader from that project (`LibDmd/Converter/Vni/VniLoader.cs`). Without DMD Extensions — its readable, open-source implementation of the PAC format — this tool would not exist. All the merit for the format understanding and the original decryption logic belongs to @freezy.
 
 This tool is licensed under **GPL-3.0**, the same license as dmd-extensions.
 
