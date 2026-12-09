@@ -92,6 +92,8 @@ or in the folder configured in the VNI plugin's "VNI Folder" setting (F12 → Pl
 
 ## Credits & license
 
-The decryption algorithm is a faithful reimplementation of the public PAC loader in [freezy/dmd-extensions](https://github.com/freezy/dmd-extensions) (`LibDmd/Converter/Vni/VniLoader.cs`). This tool is licensed under **GPL-3.0**, the same as dmd-extensions.
+Full credit and thanks to the author of [freezy/dmd-extensions](https://github.com/freezy/dmd-extensions): the decryption algorithm implemented here is a faithful reimplementation of the public PAC loader from that project (`LibDmd/Converter/Vni/VniLoader.cs`). Without dmd-extensions — its readable, open-source implementation of the PAC format — this tool would not exist. All the merit for the format understanding and the original decryption logic belongs to the dmd-extensions author.
+
+This tool is licensed under **GPL-3.0**, the same license as dmd-extensions.
 
 This tool does not distribute any keys, PAC files, or game assets. You must own/have legitimate access to the colorizations you convert.
