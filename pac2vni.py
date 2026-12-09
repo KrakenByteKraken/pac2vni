@@ -16,14 +16,14 @@ The extracted bytes are exactly what dmdext feeds to its PAL/VNI parsers,
 i.e. identical to standalone .pal / .vni / .fsq files.
 
 Usage:
-    python3 pac2vni.py FT_2.0.pac --key ***        # or env VNI_KEY
-    python3 pac2vni.py FT_2.0.pac --key *** -o salida
+    python3 pac2vni.py mygame.pac --key ***        # or env VNI_KEY
+    python3 pac2vni.py mygame.pac --key *** -o salida
     python3 pac2vni.py --selftest
 
 Output names default to pin2dmd.pal / pin2dmd.vni (the Pin2DMD spec names
 that VPX's VNI plugin expects); override with --name if ever needed.
 
-The key is the `vni.key` value from DmdDevice.ini (32 hex chars).
+Decryption keys are distributed by the community; see the README for sources.
 No third-party dependencies: pure Python 3.8+.
 """
 
