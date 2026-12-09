@@ -37,7 +37,7 @@ vni.key = ***
 python pac2vni.py "C:\pin2dmd\mygame.pac"
 ```
 
-The tool looks for `pac2vni.ini` next to the script first, then in the current folder. You can also point anywhere with `--config "C:\ruta\mi.ini"`.
+The tool looks for `pac2vni.ini` next to the script first, then in the current folder. You can also point anywhere with `--config "C:\path\mine.ini"`.
 
 > Keep your edited config file private: it stores the key in plain text. Never share it.
 
@@ -56,7 +56,7 @@ The tool looks for `pac2vni.ini` next to the script first, then in the current f
 ## Notes
 
 - If decryption fails with a clear error, the key is wrong or was mistyped. The tool fails loudly instead of producing garbage.
-- The config file accepts the same `vni.key = *** line you already have in DmdDevice.ini — copy-paste it as is. A flat file without a section header works, and so do `[vni]`/`[VNI]` sections with `key = ***
+- The config file accepts the same `vni.key = ***` line you already have in DmdDevice.ini — copy-paste it as is. A flat file without a section header works, and so do `[vni]`/`[VNI]` sections with `key = ***`.
 - The script only reads your PAC and writes the `.pal`/`.vni` files — nothing else on your system is touched.
 - PAC v1 and v2 are both supported (v2 applies the 32-bit word bit-reversal pre-step).
 
