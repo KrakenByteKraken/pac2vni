@@ -1,6 +1,6 @@
 # pac2vni — PAC → PAL+VNI Converter
 
-A single-file Python tool that decrypts Pin2DMD **PAC** colorization files into the plain **PAL + VNI** (or **FSQ**) files used by color DMD plugins such as the **VNI plugin for Visual Pinball 10.8.1 / 10.9**.
+A single-file Python tool that decrypts Pin2DMD **PAC** colorization files into the plain **PAL + VNI** files used by color DMD plugins such as the **VNI plugin for Visual Pinball 10.8.1 / 10.9**.
 
 ## Why?
 
@@ -51,7 +51,7 @@ The tool looks for `pac2vni.ini` next to the script first, then in the current f
 ### Output
 
 - `pin2dmd.pal` — the palette
-- `pin2dmd.vni` — the animation (VPIN header). If the PAC is palette v1 with FSQ animation, it exports `.fsq` instead and warns you.
+- `pin2dmd.vni` — the animation (VPIN header).
 
 ## Installation in VPX 10.9
 
