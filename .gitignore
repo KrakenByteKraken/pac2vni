@@ -1,5 +1,5 @@
-# Never commit a real key
-pac2vni.ini
+# The shipped pac2vni.ini is a template with a placeholder key and IS tracked.
+# Users who edit it with a real key should keep it private and not commit it.
 *.ini.local
 
 # Python leftovers

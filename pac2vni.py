@@ -367,6 +367,9 @@ def main():
     try:
         key = bytes.fromhex(key_hex)
     except ValueError:
+        if cfg_key and cfg_path:
+            sys.exit("error: key is not valid hex. Did you replace the placeholder "
+                     "key in %s with the real 32 hex-character PAC key?" % cfg_path)
         sys.exit("error: key is not valid hex")
     if len(key) != 16:
         sys.exit("error: vni.key must be 16 bytes (32 hex chars), got %d" % len(key))

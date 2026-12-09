@@ -1,6 +1,6 @@
 # pac2vni — PAC → PAL+VNI Converter
 
-A single-file Python tool that decrypts [Pin2DMD](https://pin2dmd.com/) **PAC** colorization files into the plain **PAL + VNI** (or **FSQ**) files used by color DMD plugins such as the **VNI plugin for Visual Pinball 10.8.1 / 10.9**.
+A single-file Python tool that decrypts Pin2DMD **PAC** colorization files into the plain **PAL + VNI** (or **FSQ**) files used by color DMD plugins such as the **VNI plugin for Visual Pinball 10.8.1 / 10.9**.
 
 ## Why?
 
@@ -15,21 +15,23 @@ VPX 10.9's built-in plugin system (Serum, VNI) does not support encrypted `.pac`
 
 All PAC files use the same decryption key, which is part of the PAC technology itself.
 
-**This tool never bundles or stores any key.** You supply it yourself, and you can keep it in a local config file (see below) or pass it each time.
+**This tool never bundles or stores any key.** You supply it yourself, in a local config file (see below), or you can pass it on the command line.
 
 ## Usage examples
 
-Copy `pac2vni.py` to a folder you like (for example `C:\pin2dmd`), then open a terminal in that folder.
+Copy `pac2vni.py` **and `pac2vni.ini`** to a folder you like (for example `C:\pin2dmd`), then open a terminal in that folder.
 
-**Recommended — config file (simplest command line, same idea as dmdext's DmdDevice.ini):**
+**Step 1 — put the key in the config file (one-time setup):**
 
-Create a file named `pac2vni.ini` in the same folder as the script, containing one line:
+The `pac2vni.ini` file included in this repository already has the right structure. Open it with any text editor and replace the placeholder key with the real 32 hex-character PAC key:
 
 ```
+[global]
+; the key to decrypt PAC files, in hex.
 vni.key = ***
 ```
 
-After that, converting is just:
+**Step 2 — convert:**
 
 ```
 python pac2vni.py "C:\pin2dmd\mygame.pac"
@@ -37,31 +39,15 @@ python pac2vni.py "C:\pin2dmd\mygame.pac"
 
 The tool looks for `pac2vni.ini` next to the script first, then in the current folder. You can also point anywhere with `--config "C:\ruta\mi.ini"`.
 
-> Keep the config file private: it stores the key in plain text. Never commit it or share it.
+> Keep your edited config file private: it stores the key in plain text. Never share it.
 
-**Basic usage (key on the command line):**
+**Alternative — key on the command line (no config file needed):**
 
 ```
 python pac2vni.py "C:\pin2dmd\mygame.pac" --key ***
 ```
 
-Replace `C:\pin2dmd\mygame.pac` with the full path to your PAC file (keep the quotes if the path has spaces), and `0123abcd...` with the 32 hex-character PAC key.
-
-**Key via environment variable (also keeps it out of the command history):**
-
-PowerShell:
-
-```
-$env:VNI_KEY="***"
-python pac2vni.py "C:\pin2dmd\mygame.pac"
-```
-
-Command Prompt (CMD):
-
-```
-set VNI_KEY=***
-python pac2vni.py "C:\pin2dmd\mygame.pac"
-```
+Replace `C:\pin2dmd\mygame.pac` with the full path to your PAC file (keep the quotes if the path has spaces).
 
 **Write the result to a specific folder and use a custom base name:**
 
@@ -83,8 +69,6 @@ python pac2vni.py --selftest
 - `--name <base>` — change the output base name (default: `pin2dmd`, per the Pin2DMD spec)
 - `--config <file>` — explicit path to the config file (default: `pac2vni.ini` next to the script)
 - `--selftest` — run the built-in test suite (16 tests, includes FIPS/SP800-38A AES vectors, PAC round-trips and config parsing)
-
-Key resolution order: `--key` flag → `VNI_KEY` environment variable → config file.
 
 ### Output
 
