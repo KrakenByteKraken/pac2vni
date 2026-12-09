@@ -1,6 +1,6 @@
-# pac2vni — From PAC to PAL+VNI converter for VPX
+# pac2vni — From PAC to PAL+VNI converter for [VPX](https://github.com/vpinball/vpinball)
 
-A single-script Python tool (with a small `pac2vni.ini` config file for the key) that decrypts Pin2DMD **PAC** colorization files into the plain **PAL + VNI** files used by color DMD plugins such as the **VNI plugin for Visual Pinball 10.8.1 / 10.9**.
+A single-script Python tool (with a small `pac2vni.ini` config file for the key) that decrypts Pin2DMD **PAC** colorization files into the plain **PAL + VNI** files used by color DMD plugins such as the **VNI plugin for [Visual Pinball](https://github.com/vpinball/vpinball) 10.8.1 / 10.9**.
 
 ## Why?
 
