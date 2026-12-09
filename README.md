@@ -6,8 +6,6 @@ A single-file Python tool that decrypts [Pin2DMD](https://pin2dmd.com/) **PAC** 
 
 VPX 10.9's built-in plugin system (Serum, VNI) does not support encrypted `.pac` files, but the VNI plugin happily loads decrypted `.pal` + `.vni` pairs. `pac2vni.py` bridges the gap: convert once, then use the file like any other colorization.
 
-Verified working: **Fish Tales (Williams 1992)** — `FT_2.0.pac` → color DMD in VPX 10.9.0.
-
 ## Requirements
 
 - Python 3.8 or later
@@ -15,26 +13,54 @@ Verified working: **Fish Tales (Williams 1992)** — `FT_2.0.pac` → color DMD 
 
 ## Getting the key
 
-Each PAC file uses its own decryption key. You can find it in the `DmdDevice.ini` of your legacy setup (dmdext):
+Each PAC file uses its own decryption key. Keys are distributed by the community, for example:
 
-1. Open `DmdDevice.ini` in a text editor.
-2. Look for the line `vni.key = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx` (32 hex characters).
-3. That key is the one that works for that PAC.
+- https://vpuniverse.com/forums/topic/9051-new-release-v220-final/
+- https://www.vpforums.org/index.php?showtopic=56287
 
 **This tool never bundles or stores any key.** You supply it yourself, per game.
 
-## Usage
+## Usage examples
 
-Open CMD or PowerShell:
+Copy `pac2vni.py` to a folder you like (for example `C:\pin2dmd`), then open a terminal in that folder.
+
+**Basic usage (key on the command line):**
 
 ```
-python pac2vni.py "C:\path\to\FT_2.0.pac" --key ***
+python pac2vni.py "C:\pin2dmd\mygame.pac" --key ***
 ```
 
-Tip: to keep the key out of your command history, pass it via environment variable instead:
+Replace `C:\pin2dmd\mygame.pac` with the full path to your PAC file (keep the quotes if the path has spaces), and `0123abcd...` with the 32 hex-character key for that game.
 
-- PowerShell: `$env:VNI_KEY="***"; python pac2vni.py FT_2.0.pac`
-- CMD: `set VNI_KEY=*** && python pac2vni.py FT_2.0.pac`
+**Recommended — key via environment variable (keeps it out of the command history):**
+
+PowerShell:
+
+```
+$env:VNI_KEY="***"
+python pac2vni.py "C:\pin2dmd\mygame.pac"
+```
+
+Command Prompt (CMD):
+
+```
+set VNI_KEY=***
+python pac2vni.py "C:\pin2dmd\mygame.pac"
+```
+
+**Write the result to a specific folder and use a custom base name:**
+
+```
+python pac2vni.py "C:\pin2dmd\mygame.pac" --key *** -o "C:\VPinball\Tables\MyGame\vni" --name myrom
+```
+
+This produces `myrom.pal` and `myrom.vni` in the target folder. Without `--name`, the output files are `pin2dmd.pal` and `pin2dmd.vni` (the Pin2DMD spec names).
+
+**Check that everything works (no key needed):**
+
+```
+python pac2vni.py --selftest
+```
 
 ### Options
 
