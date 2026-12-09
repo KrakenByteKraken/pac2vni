@@ -1,6 +1,6 @@
 # Never commit a real key
-pac2vni.cfg
-*.cfg.local
+pac2vni.ini
+*.ini.local
 
 # Python leftovers
 __pycache__/

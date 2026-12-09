@@ -23,7 +23,7 @@ Copy `pac2vni.py` to a folder you like (for example `C:\pin2dmd`), then open a t
 
 **Recommended — config file (simplest command line, same idea as dmdext's DmdDevice.ini):**
 
-Create a file named `pac2vni.cfg` in the same folder as the script, containing one line:
+Create a file named `pac2vni.ini` in the same folder as the script, containing one line:
 
 ```
 vni.key = ***
@@ -35,7 +35,7 @@ After that, converting is just:
 python pac2vni.py "C:\pin2dmd\mygame.pac"
 ```
 
-The tool looks for `pac2vni.cfg` next to the script first, then in the current folder. You can also point anywhere with `--config "C:\ruta\mi.cfg"`.
+The tool looks for `pac2vni.ini` next to the script first, then in the current folder. You can also point anywhere with `--config "C:\ruta\mi.ini"`.
 
 > Keep the config file private: it stores the key in plain text. Never commit it or share it.
 
@@ -81,7 +81,7 @@ python pac2vni.py --selftest
 
 - `-o <dir>` — output folder (defaults to the PAC's folder)
 - `--name <base>` — change the output base name (default: `pin2dmd`, per the Pin2DMD spec)
-- `--config <file>` — explicit path to the config file (default: `pac2vni.cfg` next to the script)
+- `--config <file>` — explicit path to the config file (default: `pac2vni.ini` next to the script)
 - `--selftest` — run the built-in test suite (16 tests, includes FIPS/SP800-38A AES vectors, PAC round-trips and config parsing)
 
 Key resolution order: `--key` flag → `VNI_KEY` environment variable → config file.
