@@ -19,7 +19,7 @@ All PAC files use the same decryption key, which is part of the PAC technology i
 
 ## Usage examples
 
-Copy `pac2vni.py` **and `pac2vni.ini`** to a folder you like (for example `C:\pin2dmd`), then open a terminal in that folder.
+Copy `pac2vni.py` and `pac2vni.ini` to a folder you like (for example `C:\pin2dmd`), then open a terminal in that folder.
 
 **Step 1 — put the key in the config file (one-time setup):**
 
