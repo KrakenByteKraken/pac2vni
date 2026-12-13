@@ -2,7 +2,7 @@
 
 A single-script Python tool (with a small `pac2vni.ini` config file for the key) that decrypts Pin2DMD **PAC** colorization files into the plain **PAL + VNI** files used by color DMD plugins such as the **VNI plugin for [Visual Pinball](https://github.com/vpinball/vpinball) 10.8.1 / 10.9**.
 
-Since **v2.0** it can convert a whole `altcolor` folder tree in one go (batch mode), with a bilingual Spanish/English interface and a Windows launcher (`pac2vni.bat`) that even installs Python for you if it is missing.
+Since **v2.0** the recommended workflow is dead simple: copy the three files (`pac2vni.py`, `pac2vni.bat`, `pac2vni.ini`) into your `VPinMAME` folder, put your key in the `.ini`, and run `pac2vni.bat` with **no arguments** — it converts the whole `altcolor` tree in one go. The interface is bilingual (Spanish/English) and the launcher even installs Python for you if it is missing.
 
 ## Why?
 
@@ -19,19 +19,31 @@ All PAC files use the same decryption key, which is part of the PAC technology i
 
 **This tool never bundles or stores any key.** You supply it yourself, in a local config file (see below).
 
-## Usage
+## Usage (recommended: everything inside VPinMAME, run the BAT with no arguments)
 
-Copy `pac2vni.py`, `pac2vni.bat` and `pac2vni.ini` to a folder you like (for example your `VPinMAME` folder), then open a terminal in that folder.
+**Step 1 — put the three files in your `VPinMAME` folder:**
 
-**Step 1 — put the key in the config file (one-time setup):**
+Copy `pac2vni.py`, `pac2vni.bat` and `pac2vni.ini` into your `VPinMAME` folder — the folder that contains your `altcolor` subfolder. Nothing else is needed.
+
+```
+D:\Pinball Virtual\VPinMAME\
+├── altcolor\          <- your colorizations (scanned recursively)
+├── pac2vni.py
+├── pac2vni.bat
+└── pac2vni.ini
+```
+
+**Step 2 — put the key in the config file (one-time setup):**
 
 The `pac2vni.ini` file included in this repository already has the right structure. Open it with any text editor and replace the placeholder key with the real 32 hex-character PAC key:
 
 ```
 [pac2vni]
-; the key to decrypt PAC files, in hex (32 chars). Replace the value below with yours.
+; La clave para descifrar archivos PAC, en formato hexadecimal (32 caracteres). Sustituye el valor de abajo por la tuya.
+; The key to decrypt PAC files, in hex (32 chars). Replace the value below with yours.
 vni.key = ***
-; output language: es, en or auto (default: es)
+; Idioma de salida: es, en o auto (por defecto: es)
+; Output language: es, en or auto (default: es)
 lang = es
 ```
 
@@ -39,23 +51,32 @@ The tool looks for `pac2vni.ini` next to the script first, then in the current f
 
 > Keep your edited config file private: it stores the key in plain text. Never share it.
 
-**Step 2 — convert:**
+**Step 3 — convert:**
 
-*Batch mode (recommended):* pass a folder tree, e.g. your VPinball `altcolor` directory:
-
-```
-python pac2vni.py "D:\Pinball Virtual\VPinMAME\altcolor"
-```
-
-Every `.pac` found is decrypted recursively and the results (`pin2dmd.pal` + `pin2dmd.vni/.fsq`) are written next to it; each original `.pac` is moved to a `pac-bak` subfolder in its game folder. Running it twice is safe — `pac-bak` folders are never scanned. A folder containing 2+ `.pac` files is skipped untouched and reported as an anomaly. At the end you get a full summary (converted, anomalies, errors, overwrites).
-
-*Zero-argument mode:* with the script inside your `VPinMAME` folder (and `altcolor` inside it), just run:
+Run `pac2vni.bat` (double-click it, or launch it from a terminal) with **no arguments**:
 
 ```
-python pac2vni.py
+pac2vni.bat
 ```
 
-It auto-locates the `altcolor` folder next to the script (or in the current directory).
+It auto-locates the `altcolor` folder (next to the script, or in the current directory) and converts every `.pac` it finds, recursively. Results (`pin2dmd.pal` + `pin2dmd.vni/.fsq`) are written in each game's folder; each original `.pac` is moved to a `pac-bak` subfolder there. Running it twice is safe — `pac-bak` folders are never scanned. A folder containing 2+ `.pac` files is skipped untouched and reported as an anomaly. At the end you get a full summary (converted, anomalies, errors, overwrites).
+
+The launcher finds a usable Python 3.8+ on its own (`py -3`, `python`, `python3`, with a real version check so the Microsoft Store stub is skipped). If no Python is found, it offers to install the latest official Python from python.org automatically (per-user, no admin needed) and continues the conversion in the same console.
+
+### Other ways to use it (optional)
+
+*Pass any folder tree instead of relying on auto-detection* — e.g. a VPinball `altcolor` directory somewhere else:
+
+```
+pac2vni.bat "D:\Pinball Virtual\VPinMAME\altcolor"
+```
+
+*Run the script directly* (if you prefer not to use the launcher, or on Linux/Mac):
+
+```
+python pac2vni.py            # same zero-argument auto-detection
+python pac2vni.py "D:\...\altcolor"   # batch mode with explicit path
+```
 
 *Single file (as in v1.0):*
 
@@ -63,7 +84,7 @@ It auto-locates the `altcolor` folder next to the script (or in the current dire
 python pac2vni.py "C:\pin2dmd\mygame.pac"
 ```
 
-*Windows launcher:* double-click (or run) `pac2vni.bat` — it finds a usable Python 3.8+, and if none is found it offers to install the latest official Python from python.org automatically (per-user, no admin needed), then runs the conversion. Any arguments you pass are forwarded to the script.
+Any arguments you pass to `pac2vni.bat` are forwarded to the script unchanged.
 
 ### Options
 
