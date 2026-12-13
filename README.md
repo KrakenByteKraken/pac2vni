@@ -41,7 +41,7 @@ The `pac2vni.ini` file included in this repository already has the right structu
 [pac2vni]
 ; La clave para descifrar archivos PAC, en formato hexadecimal (32 caracteres). Sustituye el valor de abajo por la tuya.
 ; The key to decrypt PAC files, in hex (32 chars). Replace the value below with yours.
-vni.key = ***
+vni.key = YOUR_PAC_KEY_GOES_HERE_IN_HEX
 ; Idioma de salida: es, en o auto (por defecto: es)
 ; Output language: es, en or auto (default: es)
 lang = es
