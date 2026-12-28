@@ -2,7 +2,7 @@
 
 A single-script Python tool (with a small `pac2vni.ini` config file for the key) that decrypts Pin2DMD **PAC** colorization files into the plain **PAL + VNI** files used by color DMD plugins such as the **VNI plugin for [Visual Pinball](https://github.com/vpinball/vpinball) 10.8.1 / 10.9**.
 
-Since **v2.0** the recommended workflow is dead simple: copy the three files (`pac2vni.py`, `pac2vni.bat`, `pac2vni.ini`) into your `VPinMAME` folder, put your key in the `.ini`, and run `pac2vni.bat` with **no arguments** — it converts the whole `altcolor` tree in one go. The interface is bilingual (Spanish/English) and the launcher even installs Python for you if it is missing.
+Since **v2.0** the recommended workflow is dead simple: copy the three files (`pac2vni.py`, `pac2vni.bat`, `pac2vni.ini`) into your `VPinMAME` folder, put your key in the `.ini`, and run `pac2vni.bat` with **no arguments** — it converts the whole `altcolor` tree in one go. The interface is bilingual (Spanish/English) and the Windows launcher even installs Python for you if it is missing. On Linux, use `pac2vni.sh` instead of `pac2vni.bat` (see [Linux](#linux)).
 
 ## Why?
 
@@ -63,6 +63,20 @@ It auto-locates the `altcolor` folder (next to the script, or in the current dir
 
 The launcher finds a usable Python 3.8+ on its own (`py -3`, `python`, `python3`, with a real version check so the Microsoft Store stub is skipped). If no Python is found, it offers to install the latest official Python from python.org automatically (per-user, no admin needed) and continues the conversion in the same console.
 
+### Linux
+
+Copy `pac2vni.sh` instead of `pac2vni.bat` into the folder that contains your `altcolor` subfolder, next to `pac2vni.py` and `pac2vni.ini`. Set the key as in step 2, then run:
+
+```
+./pac2vni.sh                      # same zero-argument auto-detection
+./pac2vni.sh /path/to/altcolor    # explicit folder tree
+```
+
+If you get "Permission denied", run `chmod +x pac2vni.sh` once.
+
+- Folder names are case-sensitive on Linux: auto-detection only finds a folder named exactly `altcolor`. If yours is named differently (e.g. `AltColor`), pass its path.
+- If no Python 3.8+ is found, the launcher shows the install command for common distributions instead of installing it for you.
+
 ### Other ways to use it (optional)
 
 *Pass any folder tree instead of relying on auto-detection* — e.g. a VPinball `altcolor` directory somewhere else:
@@ -71,7 +85,7 @@ The launcher finds a usable Python 3.8+ on its own (`py -3`, `python`, `python3`
 pac2vni.bat "D:\Pinball Virtual\VPinMAME\altcolor"
 ```
 
-*Run the script directly* (if you prefer not to use the launcher, or on Linux/Mac):
+*Run the script directly* (if you prefer not to use a launcher, or on Mac):
 
 ```
 python pac2vni.py            # same zero-argument auto-detection
@@ -84,7 +98,7 @@ python pac2vni.py "D:\...\altcolor"   # batch mode with explicit path
 python pac2vni.py "C:\pin2dmd\mygame.pac"
 ```
 
-Any arguments you pass to `pac2vni.bat` are forwarded to the script unchanged.
+Any arguments you pass to `pac2vni.bat` or `pac2vni.sh` are forwarded to the script unchanged.
 
 ### Options
 
